@@ -40,7 +40,7 @@ jobs:
           xcodebuild build-for-testing \
             -project "$PROJECT" \
             -scheme "$SCHEME" \
-            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -destination 'platform=iOS Simulator,name=iPhone 18 Pro' \
             CODE_SIGNING_ALLOWED=NO
 
       - name: Test
@@ -48,5 +48,5 @@ jobs:
           xcodebuild test-without-building \
             -project "$PROJECT" \
             -scheme "$SCHEME" \
-            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -destination 'platform=iOS Simulator,name=iPhone 18 Pro' \
             CODE_SIGNING_ALLOWED=NO
