@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 jobs:
-  ProjectInitiate:
+  build:
     name: Build and Test using iPhone simulator
     runs-on: macos-latest
 
@@ -35,11 +35,6 @@ jobs:
           echo "PROJECT=$PROJECT" >> $GITHUB_ENV
           echo "SCHEME=$SCHEME" >> $GITHUB_ENV
 
-          
-Build-IOS:
-needs:test
-    runs-on: macos-latest
-    steps:
       - name: Build
         run: |
           xcodebuild build-for-testing \
@@ -47,11 +42,6 @@ needs:test
             -scheme "$SCHEME" \
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO
-          
-test:
-    name: Test using iPhone simulator
-    runs-on: macos-latest
-    steps:
 
       - name: Test
         run: |
